@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if pre_booking %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3 class="mb-3">Book {{ room.type }} Room</h3>
+        <form method="post">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Check-in Date</label>
+                    <input type="date" class="form-control" name="check_in" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Check-out Date</label>
+                    <input type="date" class="form-control" name="check_out" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Promo Code (Optional)</label>
+                <input type="text" class="form-control" name="promo_code" placeholder="WELCOME10 or FESTIVE15">
+                <small class="text-muted">Real-world billing: discount + GST is applied automatically.</small>
+            </div>
+            <button class="btn btn-primary">Continue to Payment</button>
+        </form>
+    </div>
+</div>
+{% else %}
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-3">UPI Payment</h3>
+                <p><strong>UPI ID:</strong> {{ config.get('UPI_ID', 'rsmansion@upi') if config else 'rsmansion@upi' }}</p>
+                <p>Amount: <strong>INR {{ booking.total_price }}</strong></p>
+                <img src="{{ url_for('static', filename='images/upi_qr.png') }}" class="img-fluid qr-img mb-3" alt="UPI QR">
+                <form method="post" enctype="multipart/form-data">
+                    <label class="form-label">Upload Payment Screenshot</label>
+                    <input type="file" class="form-control mb-3" name="payment_screenshot" accept=".jpg,.jpeg,.png,.webp" required>
+                    <button class="btn btn-success">Submit Payment Proof</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Booking Summary</h5>
+                <p>Room: {{ room.type }}</p>
+                <p>Check-in: {{ booking.check_in }}</p>
+                <p>Check-out: {{ booking.check_out }}</p>
+                <p>Total days: {{ booking.total_days }}</p>
+                <p class="mb-1">Base Amount: INR {{ booking.base_amount if booking.base_amount else booking.total_price }}</p>
+                <p class="mb-1">Discount: INR {{ booking.discount_amount if booking.discount_amount else 0 }}</p>
+                <p class="mb-1">GST ({{ booking.gst_rate if booking.gst_rate else 12 }}%): INR {{ booking.gst_amount if booking.gst_amount else 0 }}</p>
+                <p><strong>Total: INR {{ booking.total_price }}</strong></p>
+                <span class="badge text-bg-warning">{{ booking.status }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

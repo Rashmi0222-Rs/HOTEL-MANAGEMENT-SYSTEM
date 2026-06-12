@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+<div class="row g-3 mb-4">
+    <div class="col-md-2"><div class="stat-card">Users<br><strong>{{ stats.users }}</strong></div></div>
+    <div class="col-md-2"><div class="stat-card">Rooms<br><strong>{{ stats.rooms }}</strong></div></div>
+    <div class="col-md-2"><div class="stat-card">Foods<br><strong>{{ stats.foods }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Pending Bookings<br><strong>{{ stats.bookings_pending }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Pending Orders<br><strong>{{ stats.orders_pending }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Food Paid Orders<br><strong>{{ stats.food_paid }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Food Unpaid Orders<br><strong>{{ stats.food_unpaid }}</strong></div></div>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('admin_rooms') }}" class="btn btn-outline-primary">Manage Rooms</a>
+    <a href="{{ url_for('add_room') }}" class="btn btn-primary">Add Room</a>
+    <a href="{{ url_for('admin_foods') }}" class="btn btn-outline-success">Manage Foods</a>
+    <a href="{{ url_for('add_food') }}" class="btn btn-success">Add Food</a>
+    <a href="{{ url_for('booking_requests') }}" class="btn btn-outline-warning">Booking Requests</a>
+    <a href="{{ url_for('food_orders') }}" class="btn btn-outline-dark">Food Orders</a>
+    <a href="{{ url_for('food_payments') }}" class="btn btn-warning">Food Payments</a>
+    <a href="{{ url_for('occupancy_report') }}" class="btn btn-dark">Occupancy Report</a>
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-lg-4">
+        <div class="card p-3 h-100">
+            <h5 class="mb-3">Room Booking Status</h5>
+            <canvas id="bookingStatusChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card p-3 h-100">
+            <h5 class="mb-3">Food Order Status</h5>
+            <canvas id="foodStatusChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card p-3 h-100">
+            <h5 class="mb-3">Revenue Trend (Approved)</h5>
+            <canvas id="revenueChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    window.rsChartData = {{ chart_data|tojson }};
+</script>
+{% endblock %}

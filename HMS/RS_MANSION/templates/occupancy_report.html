@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Daily Occupancy Report</h3>
+    <a href="{{ url_for('occupancy_report_download', date=report_date) }}" class="btn btn-dark">Download PDF</a>
+</div>
+
+<form method="get" class="card p-3 mb-3 filter-panel">
+    <div class="row g-2">
+        <div class="col-md-4">
+            <label class="form-label">Report Date</label>
+            <input type="date" class="form-control" name="date" value="{{ report_date }}">
+        </div>
+        <div class="col-md-4 d-flex align-items-end gap-2">
+            <button class="btn btn-primary">Generate</button>
+            <a href="{{ url_for('occupancy_report') }}" class="btn btn-outline-secondary">Today</a>
+        </div>
+    </div>
+</form>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-3"><div class="stat-card">Total Rooms<br><strong>{{ summary.total_rooms }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Occupied<br><strong>{{ summary.occupied_rooms }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Available<br><strong>{{ summary.available_rooms }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Occupancy %<br><strong>{{ summary.occupancy_pct }}%</strong></div></div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Room</th>
+                <th>Guest</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Phase</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.room.type if row.room else 'N/A' }}</td>
+                <td>{{ row.user.name if row.user else 'N/A' }}</td>
+                <td>{{ row.booking.check_in }}</td>
+                <td>{{ row.booking.check_out }}</td>
+                <td>{{ row.booking.booking_phase if row.booking.booking_phase else 'Reserved' }}</td>
+                <td>{{ row.booking.status }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center">No occupied rooms for selected date.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

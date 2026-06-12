@@ -1,0 +1,41 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3 class="mb-3">Add Room</h3>
+        <form method="post" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Room Type</label>
+                    <select class="form-select" name="type" required>
+                        <option value="Single">Single</option>
+                        <option value="Double">Double</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="Suite">Suite</option>
+                        <option value="Private Theather">Private Theather</option>
+                        <option value="Luxury Room">Luxury Room</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Price per Night (INR)</label>
+                    <input type="number" step="0.01" class="form-control" name="price" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Facilities (comma separated)</label>
+                <input type="text" class="form-control" name="facilities" placeholder="AC, WiFi, TV" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Room Image</label>
+                <input type="file" class="form-control" name="image" accept=".jpg,.jpeg,.png,.webp">
+            </div>
+            <button class="btn btn-primary">Add Room</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

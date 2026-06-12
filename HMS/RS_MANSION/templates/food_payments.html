@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Food Payments</h3>
+    <a href="{{ url_for('food_orders') }}" class="btn btn-outline-dark">Back to Food Orders</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat-card">Paid Orders<br><strong>{{ payment_stats.total_paid_orders }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Unpaid Orders<br><strong>{{ payment_stats.total_unpaid_orders }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Approved Paid<br><strong>{{ payment_stats.approved_paid_orders }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Food Revenue<br><strong>INR {{ payment_stats.paid_revenue }}</strong></div></div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>User</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.user.name if order.user else 'N/A' }}</td>
+                <td>
+                    {% for item in order.food_items %}
+                    {{ item.name }} x {{ item.qty }}<br>
+                    {% endfor %}
+                </td>
+                <td>INR {{ order.total_price }}</td>
+                <td>
+                    {% if order.payment_screenshot %}
+                    <a class="btn btn-sm btn-outline-secondary" target="_blank"
+                       href="{{ url_for('static', filename=order.payment_screenshot.replace('static/', '')) }}">View Proof</a>
+                    {% else %}
+                    Not Uploaded
+                    {% endif %}
+                </td>
+                <td><span class="badge text-bg-info">{{ order.status }}</span></td>
+                <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') if order.created_at else '-' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center">No food payments found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

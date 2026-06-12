@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">{% if staff_mode %}Front Desk Booking Operations{% else %}Room Booking Requests{% endif %}</h3>
+<div class="table-responsive">
+    <table class="table table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>User</th>
+                <th>Room</th>
+                <th>Dates</th>
+                <th>Amount</th>
+                <th>Payment Proof</th>
+                <th>Status</th>
+                <th>Phase</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.user.name if b.user else 'N/A' }}</td>
+                <td>{{ b.room.type if b.room else 'N/A' }}</td>
+                <td>{{ b.check_in }} to {{ b.check_out }}</td>
+                <td>INR {{ b.total_price }}</td>
+                <td>
+                    {% if b.payment_screenshot %}
+                    <a href="{{ url_for('static', filename=b.payment_screenshot.replace('static/', '')) }}" target="_blank" class="btn btn-sm btn-outline-secondary">View</a>
+                    {% else %}
+                    Not uploaded
+                    {% endif %}
+                </td>
+                <td><span class="badge text-bg-info">{{ b.status }}</span></td>
+                <td><span class="badge text-bg-secondary">{{ b.booking_phase if b.booking_phase else 'Reserved' }}</span></td>
+                <td>
+                    {% if not staff_mode and b.status == 'Pending' %}
+                    <form method="post" action="{{ url_for('update_booking_status', booking_id=b._id, status='Approved') }}" class="d-inline">
+                        <button class="btn btn-sm btn-success">Approve</button>
+                    </form>
+                    <form method="post" action="{{ url_for('update_booking_status', booking_id=b._id, status='Rejected') }}" class="d-inline">
+                        <button class="btn btn-sm btn-danger">Reject</button>
+                    </form>
+                    {% elif b.status == 'Approved' and (b.booking_phase if b.booking_phase else 'Reserved') == 'Reserved' %}
+                    <form method="post" action="{{ url_for('staff_update_booking_phase' if staff_mode else 'update_booking_phase', booking_id=b._id, phase='Checked-In') }}" class="d-inline">
+                        <button class="btn btn-sm btn-primary">Mark Check-In</button>
+                    </form>
+                    {% elif b.status == 'Approved' and b.booking_phase == 'Checked-In' %}
+                    <form method="post" action="{{ url_for('staff_update_booking_phase' if staff_mode else 'update_booking_phase', booking_id=b._id, phase='Checked-Out') }}" class="d-inline">
+                        <button class="btn btn-sm btn-dark">Mark Check-Out</button>
+                    </form>
+                    {% else %}
+                    --
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="text-center">No booking requests.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

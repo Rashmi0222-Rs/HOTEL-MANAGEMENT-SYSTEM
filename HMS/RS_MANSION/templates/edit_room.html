@@ -1,0 +1,45 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3 class="mb-3">Edit Room</h3>
+        <form method="post" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Room Type</label>
+                    <select class="form-select" name="type" required>
+                        {% for t in ['Single', 'Double', 'Deluxe', 'Suite', 'Private Theather', 'Luxury Room'] %}
+                        <option value="{{ t }}" {% if room.type == t %}selected{% endif %}>{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Price per Night (INR)</label>
+                    <input type="number" step="0.01" class="form-control" name="price" value="{{ room.price }}" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Facilities</label>
+                <input type="text" class="form-control" name="facilities" value="{{ room.facilities|join(', ') }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="3" required>{{ room.description }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Availability Status</label>
+                <select class="form-select" name="availability_status">
+                    <option value="available" {% if room.availability_status == 'available' %}selected{% endif %}>Available</option>
+                    <option value="unavailable" {% if room.availability_status == 'unavailable' %}selected{% endif %}>Unavailable</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Replace Image (optional)</label>
+                <input type="file" class="form-control" name="image" accept=".jpg,.jpeg,.png,.webp">
+            </div>
+            <button class="btn btn-primary">Update Room</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

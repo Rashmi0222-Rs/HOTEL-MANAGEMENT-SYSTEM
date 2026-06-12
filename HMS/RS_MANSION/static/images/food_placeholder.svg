@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#fdeedb"/>
+  <circle cx="600" cy="350" r="230" fill="#ffffff"/>
+  <circle cx="600" cy="350" r="180" fill="#ffd8a8"/>
+  <circle cx="540" cy="305" r="32" fill="#7ec27e"/>
+  <circle cx="660" cy="315" r="28" fill="#f39c6b"/>
+  <circle cx="600" cy="410" r="30" fill="#e74c3c"/>
+  <text x="600" y="640" text-anchor="middle" font-size="54" font-family="Arial, sans-serif" fill="#8a4b18">RS MANSION FOOD</text>
+</svg>

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card shadow-sm p-3 p-md-4">
+            <h3 class="mb-3">Food Order Payment</h3>
+            <p class="mb-1"><strong>UPI ID:</strong> {{ config.get('UPI_ID', '8548014473@upi') if config else '8548014473@upi' }}</p>
+            <p class="mb-3"><strong>Amount:</strong> INR {{ order.total_price }}</p>
+            <img src="{{ url_for('static', filename='images/upi_qr.png') }}" class="img-fluid qr-img mb-3" alt="UPI QR">
+            <form method="post" enctype="multipart/form-data">
+                <label class="form-label">Upload Payment Screenshot</label>
+                <input type="file" class="form-control mb-3" name="payment_screenshot" accept=".jpg,.jpeg,.png,.webp" required>
+                <button class="btn btn-success">Submit Food Payment</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm p-3 p-md-4">
+            <h5 class="mb-3">Order Summary</h5>
+            {% for item in order.food_items %}
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <div>{{ item.name }} x {{ item.qty }}</div>
+                <div>INR {{ item.amount }}</div>
+            </div>
+            {% endfor %}
+            <div class="d-flex justify-content-between pt-3 fw-bold">
+                <span>Total</span>
+                <span>INR {{ order.total_price }}</span>
+            </div>
+            <div class="mt-3">
+                <span class="badge text-bg-warning">{{ order.status }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

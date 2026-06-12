@@ -1,0 +1,78 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">{% if admin_view %}Room Management{% else %}Available Rooms{% endif %}</h3>
+    {% if admin_view %}
+    <a href="{{ url_for('add_room') }}" class="btn btn-primary">Add Room</a>
+    {% endif %}
+</div>
+
+<form method="get" class="card p-3 mb-3 filter-panel">
+    <div class="row g-2">
+        <div class="{% if admin_view %}col-md-4{% else %}col-md-3{% endif %}">
+            <input type="text" class="form-control" name="q" value="{{ filters.q if filters else '' }}" placeholder="Search room/facilities">
+        </div>
+        <div class="{% if admin_view %}col-md-3{% else %}col-md-2{% endif %}">
+            <select class="form-select" name="type">
+                <option value="">All Types</option>
+                {% for t in ['Single', 'Double', 'Deluxe', 'Suite', 'Private Theather', 'Luxury Room'] %}
+                <option value="{{ t }}" {% if filters and filters.type == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% if admin_view %}
+        <div class="col-md-3">
+            <select class="form-select" name="status">
+                <option value="">Any Status</option>
+                <option value="available" {% if filters and filters.status == 'available' %}selected{% endif %}>Available</option>
+                <option value="unavailable" {% if filters and filters.status == 'unavailable' %}selected{% endif %}>Unavailable</option>
+            </select>
+        </div>
+        {% else %}
+        <div class="col-md-2">
+            <input type="number" min="0" class="form-control" name="min_price" value="{{ filters.min_price if filters else '' }}" placeholder="Min INR">
+        </div>
+        <div class="col-md-2">
+            <input type="number" min="0" class="form-control" name="max_price" value="{{ filters.max_price if filters else '' }}" placeholder="Max INR">
+        </div>
+        {% endif %}
+        <div class="{% if admin_view %}col-md-2{% else %}col-md-3{% endif %}">
+            <div class="d-grid d-md-flex gap-2">
+                <button class="btn btn-primary w-100" type="submit">Filter</button>
+                <a class="btn btn-outline-secondary w-100" href="{{ url_for('admin_rooms' if admin_view else 'rooms') }}">Reset</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="row g-4">
+    {% for room in rooms %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ url_for('static', filename=(room.image|default('images/room_placeholder.svg', true)).replace('static/', '')) }}"
+                 class="card-img-top room-img" alt="Room">
+            <div class="card-body">
+                <h5>{{ room.type }}</h5>
+                <p class="mb-1">{{ room.description }}</p>
+                <p class="mb-1"><strong>Facilities:</strong> {{ room.facilities|join(', ') }}</p>
+                <p><strong>INR {{ room.price }}</strong> per night</p>
+            </div>
+            <div class="card-footer bg-white">
+                {% if admin_view %}
+                <a href="{{ url_for('edit_room', room_id=room._id) }}" class="btn btn-sm btn-warning">Edit</a>
+                <form method="post" action="{{ url_for('delete_room', room_id=room._id) }}" class="d-inline"
+                      onsubmit="return confirm('Delete this room?');">
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+                {% else %}
+                <a href="{{ url_for('book_room', room_id=room._id) }}" class="btn btn-primary">Book Now</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>No rooms available.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+

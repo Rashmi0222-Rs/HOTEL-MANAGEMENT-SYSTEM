@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3 class="mb-3">Add Food Item</h3>
+        <form method="post" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Food Name</label>
+                    <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Price (INR)</label>
+                    <input type="number" step="0.01" class="form-control" name="price" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Section</label>
+                    <select class="form-select" name="section" id="sectionSelect" required>
+                        <option value="">Select Section</option>
+                        <option value="Food">Food</option>
+                        <option value="Ice Cream">Ice Cream</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Beeda">Beeda</option>
+                        <option value="Snacks">Snacks</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Type</label>
+                    <select class="form-select" name="type" id="typeSelect" required>
+                        <option value="">Select Type</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Style</label>
+                    <input type="text" class="form-control" name="style" placeholder="South Indian, Chinese..." required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Food Image</label>
+                <input type="file" class="form-control" name="image" accept=".jpg,.jpeg,.png,.webp">
+            </div>
+            <button class="btn btn-success">Add Food</button>
+        </form>
+    </div>
+</div>
+<script>
+const sectionSelect = document.getElementById("sectionSelect");
+const typeSelect = document.getElementById("typeSelect");
+const typeOptions = {
+    "Food": ["Veg", "Non-Veg"],
+    "Ice Cream": ["Cone", "Cup", "Sundae", "Family Pack"],
+    "Beverages": ["Tea", "Coffee", "Juice", "Shake", "Soft Drink"],
+    "Beeda": ["Sweet Beeda", "Chocolate Beeda", "Fire Beeda", "Mouth Freshener Beeda"],
+    "Snacks": ["Samosa", "Panipuri","Cakes","patato twisters","Frenech Fries"]
+ 
+};
+
+function populateTypes() {
+    const section = sectionSelect.value;
+    typeSelect.innerHTML = '<option value="">Select Type</option>';
+    (typeOptions[section] || []).forEach((type) => {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
+        typeSelect.appendChild(option);
+    });
+}
+
+sectionSelect.addEventListener("change", populateTypes);
+</script>
+{% endblock %}

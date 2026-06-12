@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if admin_food_manage %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Food Management</h3>
+    <a href="{{ url_for('add_food') }}" class="btn btn-success">Add Food Item</a>
+</div>
+<form method="get" class="card p-3 mb-3 filter-panel">
+    <div class="row g-2">
+        <div class="col-md-3">
+            <input type="text" class="form-control" name="q" value="{{ filters.q if filters else '' }}" placeholder="Search name/description">
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" name="section">
+                <option value="">All Sections</option>
+                <option value="Food" {% if filters and filters.section == 'Food' %}selected{% endif %}>Food</option>
+                <option value="Ice Cream" {% if filters and filters.section == 'Ice Cream' %}selected{% endif %}>Ice Cream</option>
+                <option value="Beverages" {% if filters and filters.section == 'Beverages' %}selected{% endif %}>Beverages</option>
+                <option value="Beeda" {% if filters and filters.section == 'Beeda' %}selected{% endif %}>Beeda</option>
+                <option value="Snacks" {% if filters and filters.section == 'Snacks' %}selected{% endif %}>Snacks</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" name="type">
+                <option value="">All Types</option>
+                <option value="Veg" {% if filters and filters.type == 'Veg' %}selected{% endif %}>Veg</option>
+                <option value="Non-Veg" {% if filters and filters.type == 'Non-Veg' %}selected{% endif %}>Non-Veg</option>
+                <option value="Cone" {% if filters and filters.type == 'Cone' %}selected{% endif %}>Cone</option>
+                <option value="Cup" {% if filters and filters.type == 'Cup' %}selected{% endif %}>Cup</option>
+                <option value="Sundae" {% if filters and filters.type == 'Sundae' %}selected{% endif %}>Sundae</option>
+                <option value="Family Pack" {% if filters and filters.type == 'Family Pack' %}selected{% endif %}>Family Pack</option>
+                <option value="Tea" {% if filters and filters.type == 'Tea' %}selected{% endif %}>Tea</option>
+                <option value="Coffee" {% if filters and filters.type == 'Coffee' %}selected{% endif %}>Coffee</option>
+                <option value="Juice" {% if filters and filters.type == 'Juice' %}selected{% endif %}>Juice</option>
+                <option value="Shake" {% if filters and filters.type == 'Shake' %}selected{% endif %}>Shake</option>
+                <option value="Soft Drink" {% if filters and filters.type == 'Soft Drink' %}selected{% endif %}>Soft Drink</option>
+                <option value="Sweet Beeda" {% if filters and filters.type == 'Sweet Beeda' %}selected{% endif %}>Sweet Beeda</option>
+                <option value="Chocolate Beeda" {% if filters and filters.type == 'Chocolate Beeda' %}selected{% endif %}>Chocolate Beeda</option>
+                <option value="Fire Beeda" {% if filters and filters.type == 'Fire Beeda' %}selected{% endif %}>Fire Beeda</option>
+                <option value="Mouth Freshener Beeda" {% if filters and filters.type == 'Mouth Freshener Beeda' %}selected{% endif %}>Mouth Freshener Beeda</option>
+                <option value="Snacks" {% if filters and filters.type == 'Snacks' %}selected{% endif %}>Snacks</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="text" class="form-control" name="style" value="{{ filters.style if filters else '' }}" placeholder="Style (e.g. Chinese)">
+        </div>
+        <div class="col-md-2 d-grid d-md-flex gap-2">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+            <a class="btn btn-outline-secondary w-100" href="{{ url_for('admin_foods') }}">Reset</a>
+        </div>
+    </div>
+</form>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Section</th>
+                <th>Type</th>
+                <th>Style</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for food in foods %}
+            <tr>
+                <td>{{ food.name }}</td>
+                <td>{{ food.section if food.section else 'Food' }}</td>
+                <td>{{ food.type }}</td>
+                <td>{{ food.style }}</td>
+                <td>INR {{ food.price }}</td>
+                <td>
+                    <a href="{{ url_for('edit_food', food_id=food._id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form method="post" action="{{ url_for('delete_food', food_id=food._id) }}" class="d-inline"
+                          onsubmit="return confirm('Delete this item?');">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center">No items found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% elif user_menu %}
+<h3 class="mb-3">Food Menu</h3>
+<form method="get" class="card p-3 mb-3 filter-panel">
+    <div class="row g-2">
+        <div class="col-md-3">
+            <input type="text" class="form-control" name="q" value="{{ filters.q if filters else '' }}" placeholder="Search food">
+        </div>
+        <div class="col-md-2">
+            <select class="form-select" name="section">
+                <option value="">All Sections</option>
+                <option value="Food" {% if filters and filters.section == 'Food' %}selected{% endif %}>Food</option>
+                <option value="Ice Cream" {% if filters and filters.section == 'Ice Cream' %}selected{% endif %}>Ice Cream</option>
+                <option value="Beverages" {% if filters and filters.section == 'Beverages' %}selected{% endif %}>Beverages</option>
+                <option value="Beeda" {% if filters and filters.section == 'Beeda' %}selected{% endif %}>Beeda</option>
+                <option value="Snacks" {% if filters and filters.section == 'Snacks' %}selected{% endif %}>Snacks</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" name="type">
+                <option value="">All Types</option>
+                <option value="Veg" {% if filters and filters.type == 'Veg' %}selected{% endif %}>Veg</option>
+                <option value="Non-Veg" {% if filters and filters.type == 'Non-Veg' %}selected{% endif %}>Non-Veg</option>
+                <option value="Cone" {% if filters and filters.type == 'Cone' %}selected{% endif %}>Cone</option>
+                <option value="Cup" {% if filters and filters.type == 'Cup' %}selected{% endif %}>Cup</option>
+                <option value="Sundae" {% if filters and filters.type == 'Sundae' %}selected{% endif %}>Sundae</option>
+                <option value="Family Pack" {% if filters and filters.type == 'Family Pack' %}selected{% endif %}>Family Pack</option>
+                <option value="Tea" {% if filters and filters.type == 'Tea' %}selected{% endif %}>Tea</option>
+                <option value="Coffee" {% if filters and filters.type == 'Coffee' %}selected{% endif %}>Coffee</option>
+                <option value="Juice" {% if filters and filters.type == 'Juice' %}selected{% endif %}>Juice</option>
+                <option value="Shake" {% if filters and filters.type == 'Shake' %}selected{% endif %}>Shake</option>
+                <option value="Soft Drink" {% if filters and filters.type == 'Soft Drink' %}selected{% endif %}>Soft Drink</option>
+                <option value="Sweet Beeda" {% if filters and filters.type == 'Sweet Beeda' %}selected{% endif %}>Sweet Beeda</option>
+                <option value="Chocolate Beeda" {% if filters and filters.type == 'Chocolate Beeda' %}selected{% endif %}>Chocolate Beeda</option>
+                <option value="Fire Beeda" {% if filters and filters.type == 'Fire Beeda' %}selected{% endif %}>Fire Beeda</option>
+                <option value="Mouth Freshener Beeda" {% if filters and filters.type == 'Mouth Freshener Beeda' %}selected{% endif %}>Mouth Freshener Beeda</option>
+                <option value="Snacks" {% if filters and filters.type == 'Snacks' %}selected{% endif %}>Snacks</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="text" class="form-control" name="style" value="{{ filters.style if filters else '' }}" placeholder="Cuisine style">
+        </div>
+        <div class="col-md-2 d-grid d-md-flex gap-2">
+            <button class="btn btn-primary w-100" type="submit">Filter</button>
+            <a class="btn btn-outline-secondary w-100" href="{{ url_for('food_menu') }}">Reset</a>
+        </div>
+    </div>
+</form>
+<form method="post" action="{{ url_for('place_food_order') }}">
+    <div class="row g-4">
+        {% for food in food_items %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ url_for('static', filename=(food.image|default('images/food_placeholder.svg', true)).replace('static/', '')) }}"
+                     class="card-img-top room-img" alt="Food">
+                <div class="card-body">
+                    <h5>{{ food.name }}</h5>
+                    <p class="mb-1">{{ food.section if food.section else 'Food' }} | {{ food.style }} | {{ food.type }}</p>
+                    <p>{{ food.description }}</p>
+                    <p><strong>INR {{ food.price }}</strong></p>
+                    <label class="form-label">Quantity</label>
+                    <input type="number" min="0" value="0" class="form-control" name="qty_{{ food._id }}">
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p>No food items available.</p>
+        {% endfor %}
+    </div>
+    <button class="btn btn-success mt-3">Place Order</button>
+</form>
+{% elif user_orders %}
+<h3 class="mb-3">My Food Orders</h3>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in user_orders %}
+            <tr>
+                <td>
+                    {% for item in order.food_items %}
+                    {{ item.name }} x {{ item.qty }} (INR {{ item.amount }})<br>
+                    {% endfor %}
+                </td>
+                <td>INR {{ order.total_price }}</td>
+                <td>
+                    {% if order.payment_screenshot %}
+                    Uploaded
+                    {% else %}
+                    Not uploaded
+                    {% endif %}
+                </td>
+                <td><span class="badge text-bg-info">{{ order.status }}</span></td>
+                <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') if order.created_at else '-' }}</td>
+                <td>
+                    {% if not order.payment_screenshot %}
+                    <a href="{{ url_for('food_payment', order_id=order._id) }}" class="btn btn-sm btn-warning">Pay Now</a>
+                    {% else %}
+                    --
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center">No food orders found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<h3 class="mb-3">Food Orders</h3>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>User</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment Proof</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.user.name if order.user else 'N/A' }}</td>
+                <td>
+                    {% for item in order.food_items %}
+                    {{ item.name }} x {{ item.qty }}<br>
+                    {% endfor %}
+                </td>
+                <td>INR {{ order.total_price }}</td>
+                <td>
+                    {% if order.payment_screenshot %}
+                    <a href="{{ url_for('static', filename=order.payment_screenshot.replace('static/', '')) }}" target="_blank" class="btn btn-sm btn-outline-secondary">View</a>
+                    {% else %}
+                    Not uploaded
+                    {% endif %}
+                </td>
+                <td><span class="badge text-bg-info">{{ order.status }}</span></td>
+                <td>
+                    {% if order.status == 'Pending' and order.payment_screenshot %}
+                    <form method="post" action="{{ url_for('update_food_order_status', order_id=order._id, status='Approved') }}" class="d-inline">
+                        <button class="btn btn-sm btn-success">Approve</button>
+                    </form>
+                    <form method="post" action="{{ url_for('update_food_order_status', order_id=order._id, status='Rejected') }}" class="d-inline">
+                        <button class="btn btn-sm btn-danger">Reject</button>
+                    </form>
+                    {% elif order.status == 'Pending' %}
+                    Awaiting payment
+                    {% else %}
+                    --
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center">No food orders found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

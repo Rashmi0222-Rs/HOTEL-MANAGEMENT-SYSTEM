@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3 class="mb-3">Edit Food Item</h3>
+        <form method="post" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Food Name</label>
+                    <input type="text" class="form-control" name="name" value="{{ food.name }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Price (INR)</label>
+                    <input type="number" step="0.01" class="form-control" name="price" value="{{ food.price }}" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Section</label>
+                    <select class="form-select" name="section" id="sectionSelect" required>
+                        <option value="Food" {% if (food.section|default('Food')) == 'Food' %}selected{% endif %}>Food</option>
+                        <option value="Ice Cream" {% if food.section == 'Ice Cream' %}selected{% endif %}>Ice Cream</option>
+                        <option value="Beverages" {% if food.section == 'Beverages' %}selected{% endif %}>Beverages</option>
+                        <option value="Beeda" {% if food.section == 'Beeda' %}selected{% endif %}>Beeda</option>
+                        <option value="Snacks" {% if food.section == 'Snacks' %}selected{% endif %}>Snacks</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Type</label>
+                    <select class="form-select" name="type" id="typeSelect" data-selected-type="{{ food.type }}" required>
+                        <option value="">Select Type</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Style</label>
+                    <input type="text" class="form-control" name="style" value="{{ food.style }}" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="3" required>{{ food.description }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Replace Image (optional)</label>
+                <input type="file" class="form-control" name="image" accept=".jpg,.jpeg,.png,.webp">
+            </div>
+            <button class="btn btn-success">Update Food</button>
+        </form>
+    </div>
+</div>
+<script>
+const sectionSelect = document.getElementById("sectionSelect");
+const typeSelect = document.getElementById("typeSelect");
+const selectedType = typeSelect.dataset.selectedType;
+const typeOptions = {
+    "Food": ["Veg", "Non-Veg"],
+    "Ice Cream": ["Cone", "Cup", "Sundae", "Family Pack"],
+    "Beverages": ["Tea", "Coffee", "Juice", "Shake", "Soft Drink"],
+    "Beeda": ["Sweet Beeda", "Chocolate Beeda", "Fire Beeda", "Mouth Freshener Beeda"],
+    "Snacks": ["Snacks"]
+};
+
+function populateTypes() {
+    const section = sectionSelect.value;
+    typeSelect.innerHTML = '<option value="">Select Type</option>';
+    (typeOptions[section] || []).forEach((type) => {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
+        if (type === selectedType) {
+            option.selected = true;
+        }
+        typeSelect.appendChild(option);
+    });
+}
+
+sectionSelect.addEventListener("change", populateTypes);
+populateTypes();
+</script>
+{% endblock %}

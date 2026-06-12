@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero rounded-4 p-5 mb-4 text-white">
+    <div class="hero-slider" id="heroSlider"
+         data-images='[
+            "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1600&q=80",
+            "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1600&q=80",
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=80"
+         ]'></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+    <span class="hero-tag">Boutique Luxury Hotel</span>
+    <h1 class="display-4 fw-bold mt-2">Experience Elegant Living at RS MANSION</h1>
+    <p class="lead">Stay in refined comfort, enjoy curated cuisine, and manage every part of your visit in one seamless platform.</p>
+    {% if not session.get('user_id') %}
+    <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg px-4">Book Your Stay</a>
+    {% endif %}
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<h3 class="section-title mb-3">Featured Rooms</h3>
+<div class="row g-4 mb-4">
+    {% for room in rooms %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ url_for('static', filename=(room.image|default('images/room_placeholder.svg', true)).replace('static/', '')) }}"
+                 class="card-img-top room-img" alt="Room Image">
+            <div class="card-body">
+                <h5 class="card-title">{{ room.type }}</h5>
+                <p class="card-text">{{ room.description[:90] }}...</p>
+                <p class="fw-bold">INR {{ room.price }}/night</p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>No rooms available yet.</p>
+    {% endfor %}
+</div>
+
+<h3 class="section-title mb-3">Signature Dining</h3>
+<div class="row g-4">
+    {% for food in foods %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ url_for('static', filename=(food.image|default('images/food_placeholder.svg', true)).replace('static/', '')) }}"
+                 class="card-img-top room-img" alt="Food Image">
+            <div class="card-body">
+                <h5 class="card-title">{{ food.name }}</h5>
+                <p class="card-text">{{ food.style }} | {{ food.type }}</p>
+                <p class="fw-bold">INR {{ food.price }}</p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>No food items added yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

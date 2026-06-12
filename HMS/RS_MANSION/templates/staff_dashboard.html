@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-4 rounded-4 bg-light border mb-4">
+    <h2 class="mb-1">{{ role|title }} Dashboard</h2>
+    <p class="mb-0">Manage daily front-desk operations, guest movement, and room occupancy flow.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat-card">Today's Check-ins<br><strong>{{ stats.today_checkins }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Today's Check-outs<br><strong>{{ stats.today_checkouts }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Pending Bookings<br><strong>{{ stats.pending_bookings }}</strong></div></div>
+    <div class="col-md-3"><div class="stat-card">Pending Food Orders<br><strong>{{ stats.pending_food_orders }}</strong></div></div>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('staff_bookings') }}" class="btn btn-primary">Open Front Desk Board</a>
+    {% if role == 'manager' %}
+    <a href="{{ url_for('occupancy_report') }}" class="btn btn-outline-dark">Daily Occupancy Report</a>
+    {% endif %}
+</div>
+{% endblock %}

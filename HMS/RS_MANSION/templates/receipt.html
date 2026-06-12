@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if mode == 'list' %}
+<h3 class="mb-3">My Bookings</h3>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Room</th>
+                <th>Dates</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Phase</th>
+                <th>Receipt</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.room.type if b.room else 'N/A' }}</td>
+                <td>{{ b.check_in }} to {{ b.check_out }}</td>
+                <td>INR {{ b.total_price }}</td>
+                <td><span class="badge text-bg-info">{{ b.status }}</span></td>
+                <td><span class="badge text-bg-secondary">{{ b.booking_phase if b.booking_phase else 'Reserved' }}</span></td>
+                <td>
+                    {% if b.status == 'Approved' %}
+                    <a href="{{ url_for('download_receipt', booking_id=b._id) }}" class="btn btn-sm btn-success">Download PDF</a>
+                    {% else %}
+                    Not available
+                    {% endif %}
+                </td>
+                <td>
+                    {% if b.status in ['Pending', 'Approved'] %}
+                    <form method="post" action="{{ url_for('cancel_booking', booking_id=b._id) }}" onsubmit="return confirm('Cancel this booking?');">
+                        <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                    </form>
+                    {% else %}
+                    --
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center">No bookings found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% elif mode == 'single' %}
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <h3>RS MANSION - Booking Receipt</h3>
+        <hr>
+        <p><strong>Booking ID:</strong> {{ booking._id }}</p>
+        <p><strong>User Name:</strong> {{ user.name }}</p>
+        <p><strong>Room Type:</strong> {{ room.type if room else 'N/A' }}</p>
+        <p><strong>Check-in:</strong> {{ booking.check_in }}</p>
+        <p><strong>Check-out:</strong> {{ booking.check_out }}</p>
+        <p><strong>Total Days:</strong> {{ booking.total_days }}</p>
+        <p><strong>Base Amount:</strong> INR {{ booking.base_amount if booking.base_amount else booking.total_price }}</p>
+        <p><strong>Discount:</strong> INR {{ booking.discount_amount if booking.discount_amount else 0 }}</p>
+        <p><strong>GST ({{ booking.gst_rate if booking.gst_rate else 12 }}%):</strong> INR {{ booking.gst_amount if booking.gst_amount else 0 }}</p>
+        <p><strong>Total Amount:</strong> INR {{ booking.total_price }}</p>
+        <p><strong>Payment Status:</strong> {{ booking.status }}</p>
+        <p><strong>Booking Phase:</strong> {{ booking.booking_phase if booking.booking_phase else 'Reserved' }}</p>
+        <p><strong>Date:</strong> {{ booking.created_at.strftime('%Y-%m-%d') if booking.created_at else '-' }}</p>
+        <div class="mt-5">
+            <hr class="w-25">
+            <small>Authorized Signature</small>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

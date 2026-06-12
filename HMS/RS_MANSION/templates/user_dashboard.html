@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="user-hero mb-4">
+    <div class="user-hero-overlay"></div>
+    <div class="user-hero-content">
+        <span class="hero-tag">CRAFTING UNFORGETTABLE EXPERIENCED</span>
+        <h2 class="mt-2">Welcome, {{ session.get('name') }}</h2>
+        <p class="mb-0">Manage room bookings, food orders, payments, and receipts from your personal control center.</p>
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="dash-action-card">
+            <h5>Book a Room</h5>
+            <p>Choose your preferred room and schedule your stay.</p>
+            <a href="{{ url_for('rooms') }}" class="btn btn-primary btn-sm">Explore Rooms</a>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="dash-action-card">
+            <h5>My Bookings</h5>
+            <p>Track booking status and download approved receipts.</p>
+            <a href="{{ url_for('user_bookings') }}" class="btn btn-outline-primary btn-sm">View Bookings</a>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="dash-action-card">
+            <h5>Order Food</h5>
+            <p>Browse menu, place orders, and submit payment proof.</p>
+            <a href="{{ url_for('food_menu') }}" class="btn btn-success btn-sm">Order Now</a>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="dash-action-card">
+            <h5>My Food Orders</h5>
+            <p>Check pending, approved, and rejected order status.</p>
+            <a href="{{ url_for('user_food_orders') }}" class="btn btn-outline-success btn-sm">Track Orders</a>
+        </div>
+    </div>
+</div>
+
+{% if approved_booking %}
+<div class="alert alert-success shadow-sm">
+    Booking Successful. Your booking ID is {{ approved_booking._id }}.
+    <a href="{{ url_for('download_receipt', booking_id=approved_booking._id) }}" class="btn btn-sm btn-success ms-2">Download Receipt</a>
+</div>
+{% endif %}
+
+{% if approved_order %}
+<div class="alert alert-info shadow-sm">Your food order was approved by admin.</div>
+{% endif %}
+{% endblock %}
